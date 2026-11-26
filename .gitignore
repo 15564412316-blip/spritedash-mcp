@@ -1,0 +1,17 @@
+node_modules/
+examples/arena-survivor-phaser/vendor/
+.local-audit/
+docs/LAUNCH_COPY.md
+dist/
+out/
+coverage/
+test-results/
+playwright-report/
+.env
+.env.*
+.dev.vars
+.dev.vars.*
+*.local
+*.log
+*.tgz
+.DS_Store

@@ -1,0 +1,70 @@
+{
+  "schemaVersion": "1.0",
+  "generator": {
+    "name": "SpriteDash public example",
+    "version": "0.1.0"
+  },
+  "asset": {
+    "id": "demo-survivor",
+    "kind": "character",
+    "view": "sidescroller",
+    "name": "Cinder Relay"
+  },
+  "animation": {
+    "id": "idle",
+    "kind": "idle",
+    "category": "core",
+    "direction": "east",
+    "loop": true,
+    "fps": 12,
+    "durationSec": 0.08333333333333333,
+    "loopStart": 0,
+    "loopEnd": 0
+  },
+  "sheet": {
+    "image": "idle.png",
+    "size": {
+      "w": 68,
+      "h": 68
+    },
+    "frameSize": {
+      "w": 64,
+      "h": 64
+    },
+    "frameCount": 1,
+    "columns": 1,
+    "rows": 1,
+    "layout": "grid",
+    "padding": 2,
+    "extrude": 1,
+    "powerOfTwo": false,
+    "pivot": {
+      "x": 0.5,
+      "y": 0.875
+    },
+    "baselineY": 56,
+    "hitbox": {
+      "x": 13,
+      "y": 10,
+      "w": 38,
+      "h": 46
+    },
+    "anchor": "bottom_center"
+  },
+  "frames": [
+    {
+      "i": 0,
+      "x": 2,
+      "y": 2,
+      "w": 64,
+      "h": 64,
+      "durationMs": 83.33333333333333,
+      "trim": {
+        "x": 13,
+        "y": 10,
+        "w": 38,
+        "h": 46
+      }
+    }
+  ]
+}

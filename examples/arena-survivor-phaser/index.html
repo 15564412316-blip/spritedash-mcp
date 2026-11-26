@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Arena Survivor · Phaser 3 example</title>
+  <link rel="stylesheet" href="./game.css">
+  <link rel="icon" href="data:,">
+  <script defer src="./vendor/phaser.min.js"></script>
+  <script type="module" src="./game.mjs"></script>
+</head>
+<body>
+  <main>
+    <header>
+      <div><p class="kicker">SpriteDash · Phaser 3</p><h1>Arena Survivor</h1></div>
+      <button id="sound" type="button" aria-pressed="false" disabled>Sound on</button>
+    </header>
+    <div id="arena" tabindex="0" aria-label="Arena Survivor game">
+      <div id="game"></div>
+      <div class="start" id="start-panel">
+        <p id="intro">Move with WASD or arrows. Strike with Space.</p>
+        <button type="button" id="start" disabled>Start run</button>
+      </div>
+      <output id="hud" aria-live="off"></output>
+    </div>
+    <div class="controls" aria-label="Touch controls">
+      <div class="pad">
+        <button type="button" data-dir="left" aria-label="Move left">←</button>
+        <button type="button" data-dir="up" aria-label="Move up">↑</button>
+        <button type="button" data-dir="down" aria-label="Move down">↓</button>
+        <button type="button" data-dir="right" aria-label="Move right">→</button>
+      </div>
+      <button type="button" id="attack" disabled>Attack</button>
+    </div>
+    <p class="help" id="status" role="status">Loading local sprites and sound…</p>
+  </main>
+</body>
+</html>

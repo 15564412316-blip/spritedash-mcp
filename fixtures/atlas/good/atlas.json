@@ -1,0 +1,107 @@
+{
+  "schemaVersion": "1.0",
+  "generator": {
+    "name": "SpriteDash MCP Atlas fixtures",
+    "version": "1.0.0"
+  },
+  "asset": {
+    "id": "training-marker",
+    "kind": "character",
+    "view": "sidescroller",
+    "name": "Training marker"
+  },
+  "animation": {
+    "id": "practice",
+    "kind": "idle",
+    "category": "core",
+    "direction": "east",
+    "loop": true,
+    "fps": 10,
+    "durationSec": 0.42,
+    "loopStart": 0,
+    "loopEnd": 3
+  },
+  "sheet": {
+    "image": "sheet.png",
+    "sha256": "4abc7708cf6843d7f45f6ab98e27d616f0627006a03df0b0b5ba6777e1126804",
+    "size": {
+      "w": 136,
+      "h": 136
+    },
+    "frameSize": {
+      "w": 64,
+      "h": 64
+    },
+    "frameCount": 4,
+    "columns": 2,
+    "rows": 2,
+    "layout": "grid",
+    "padding": 2,
+    "extrude": 0,
+    "powerOfTwo": false,
+    "pivot": {
+      "x": 0.5,
+      "y": 0.875
+    },
+    "baselineY": 56,
+    "anchor": "bottom_center"
+  },
+  "frames": [
+    {
+      "i": 0,
+      "x": 2,
+      "y": 2,
+      "w": 64,
+      "h": 64,
+      "durationMs": 100,
+      "trim": {
+        "x": 12,
+        "y": 12,
+        "w": 39,
+        "h": 44
+      }
+    },
+    {
+      "i": 1,
+      "x": 70,
+      "y": 2,
+      "w": 64,
+      "h": 64,
+      "durationMs": 100,
+      "trim": {
+        "x": 12,
+        "y": 12,
+        "w": 39,
+        "h": 44
+      }
+    },
+    {
+      "i": 2,
+      "x": 2,
+      "y": 70,
+      "w": 64,
+      "h": 64,
+      "durationMs": 120,
+      "trim": {
+        "x": 12,
+        "y": 12,
+        "w": 39,
+        "h": 44
+      }
+    },
+    {
+      "i": 3,
+      "x": 70,
+      "y": 70,
+      "w": 64,
+      "h": 64,
+      "durationMs": 100,
+      "trim": {
+        "x": 12,
+        "y": 12,
+        "w": 39,
+        "h": 44
+      }
+    }
+  ]
+}

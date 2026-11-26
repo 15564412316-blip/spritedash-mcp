@@ -1,0 +1,16 @@
+{
+  "version": 1,
+  "slots": {
+    "player_idle": { "image": "assets/idle.png", "atlas": "assets/idle.json" },
+    "player_attack": { "image": "assets/attack.png", "atlas": "assets/attack.json" },
+    "vfx_attack": { "image": "assets/slash.png", "atlas": "assets/slash.json", "blendMode": "additive" },
+    "sfx_attack": {
+      "frame": 2,
+      "files": [
+        "audio/spritedash_slash_01_cyan_energy.mp3",
+        "audio/spritedash_slash_02_razor_katana.mp3",
+        "audio/spritedash_slash_03_heavy_crescent.mp3"
+      ]
+    }
+  }
+}

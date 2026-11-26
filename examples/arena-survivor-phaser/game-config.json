@@ -1,0 +1,9 @@
+{
+  "moveSpeed": 196,
+  "attackReach": 100,
+  "attackCooldownMs": 460,
+  "enemyStartDelayMs": 900,
+  "enemySpawnIntervalMs": 1350,
+  "enemySpeed": 69,
+  "health": 6
+}

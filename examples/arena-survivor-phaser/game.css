@@ -1,0 +1,26 @@
+:root {
+  color-scheme: dark;
+  font-family: system-ui, sans-serif;
+  background: #11171b;
+  color: #ebf1ec;
+}
+* { box-sizing: border-box; }
+body { margin: 0; }
+main { width: min(100% - 2rem, 54rem); margin: 1.5rem auto; }
+header, .controls { display: flex; align-items: center; justify-content: space-between; gap: .75rem; }
+h1 { margin: .2rem 0 1rem; font-size: clamp(1.4rem, 5vw, 2.5rem); line-height: 1.1; }
+.kicker { margin: 0; color: #aed8cc; font-size: .875rem; }
+#arena { position: relative; width: 100%; aspect-ratio: 16 / 9; overflow: hidden; border: 1px solid #45665f; border-radius: .5rem; background: #172329; }
+#game, .start { position: absolute; inset: 0; }
+#game canvas { display: block; image-rendering: pixelated; }
+.start { display: grid; place-content: center; justify-items: center; text-align: center; padding: .5rem; background: #0c141be0; }
+.start[hidden] { display: none; }
+#hud { position: absolute; top: .5rem; left: .5rem; padding: .25rem .5rem; background: #10191dde; border-radius: .25rem; pointer-events: none; }
+.controls { flex-wrap: wrap; margin: .75rem 0; }
+.pad { display: flex; gap: .25rem; }
+button { font: inherit; min-width: 44px; min-height: 44px; background: #24433e; color: #ebf1ec; border: 1px solid #51796c; border-radius: .4rem; padding: .4rem .65rem; cursor: pointer; touch-action: none; }
+button:hover { background: #36594e; }
+button:focus-visible { outline: 2px solid #c6f7db; outline-offset: 2px; }
+button:disabled { opacity: .55; cursor: default; }
+#attack, #start { background: #e6ac6a; color: #201707; border-color: #f0c18b; font-weight: 700; }
+.help { color: #b8c9c1; }
