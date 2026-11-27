@@ -126,7 +126,9 @@ npx skills add /absolute/path/to/spritedash-mcp --skill game-sfx-craft
 
 ## SpriteDash 在线服务
 
-[SpriteDash 抢先体验](https://spritedash.com/templates)提供公开试玩。Stage 1 的云端 MCP 端点 `https://spritedash.com/mcp` 可能返回 HTTP 404。在线 AI 生成和收款仍关闭。可以先使用本文的本地命令。有已配置且兼容的托管端点时，可设置 `SPRITEDASH_API_KEY`，必要时再设置 `SPRITEDASH_MCP_URL`。本地路径不需要这两个变量。
+离线 Atlas CLI 校验器、Phaser 3 和 Godot 4 导出、两项 Agent Skills，以及可玩的 Arena Survivor 白盒示例均可 100% 免费在本地运行。安装后即可离线使用，无需 SpriteDash 账号或 API Key。
+
+托管 MCP 正在 [SpriteDash 抢先体验](https://spritedash.com/templates)阶段逐步开放。账户尚未开通兼容的托管端点时，无需配置 `SPRITEDASH_API_KEY`。获得访问权限后使用相应权限范围内的 Key，仅在需要自定义端点时设置 `SPRITEDASH_MCP_URL`。公开预览提供免费试玩，托管 AI 生成和收款暂未开放。
 
 在已开通的端点，可调用 `get_task_status({taskIds: ["TASK_ID"], downloadTo: "./exports"})` 保存已完成的私有导出。密钥须有导出权限。`downloadTo` 仅在本地使用，目录限定在 MCP 进程的工作目录内。下载会创建新文件，并返回路径、字节数和 SHA-256。
 

@@ -126,7 +126,9 @@ npx skills add /absolute/path/to/spritedash-mcp --skill game-sfx-craft
 
 ## Hosted SpriteDash
 
-[SpriteDash Early Access](https://spritedash.com/templates) offers public playable demos. Its cloud MCP endpoint at `https://spritedash.com/mcp` can return HTTP 404 during Stage 1. Hosted AI generation and checkout are closed. Start with the local commands in this README. An optional hosted MCP configuration uses `SPRITEDASH_API_KEY` and, if needed, `SPRITEDASH_MCP_URL` once you have a provisioned, compatible endpoint. The local path needs neither variable.
+The offline atlas checker, Phaser 3 and Godot 4 exports, both Agent Skills, and the playable Arena Survivor sample are 100% free and run locally. After installation you can use them offline without a SpriteDash account or API key.
+
+Hosted MCP access is rolling out during [SpriteDash Early Access](https://spritedash.com/templates). Leave `SPRITEDASH_API_KEY` unset until you have access to an enabled, compatible hosted endpoint. When that access is available, use a scoped key and set `SPRITEDASH_MCP_URL` only if you need a custom endpoint. The public preview offers free demos. Hosted AI generation and checkout are currently unavailable there.
 
 On a provisioned endpoint, request a completed private export with `get_task_status({taskIds: ["TASK_ID"], downloadTo: "./exports"})`. The key needs the export scope. The bridge uses `downloadTo` only on your machine, resolves it inside the MCP working directory, and saves to a new file. The receipt includes its path, byte count, and SHA-256.
 
