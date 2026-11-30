@@ -1,7 +1,6 @@
 {
   "name": "spritedash-mcp",
   "version": "0.1.0",
-  "private": true,
   "description": "Offline 2D atlas checks and engine exports, a Phaser example, and a stdio MCP bridge for SpriteDash.",
   "license": "Apache-2.0",
   "author": "SpriteDash contributors",
@@ -22,7 +21,10 @@
     "docs/assets/",
     "README.zh-CN.md",
     "NOTICE",
-    "THIRD_PARTY_NOTICES.md"
+    "THIRD_PARTY_NOTICES.md",
+    "smithery.yaml",
+    "CONTRIBUTING.md",
+    "SECURITY.md"
   ],
   "scripts": {
     "build": "node scripts/build.mjs",
@@ -37,5 +39,28 @@
   },
   "devDependencies": {
     "playwright": "1.56.1"
+  },
+  "homepage": "https://spritedash.com/godot-mcp",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/15564412316-blip/spritedash-mcp.git"
+  },
+  "bugs": {
+    "url": "https://github.com/15564412316-blip/spritedash-mcp/issues"
+  },
+  "keywords": [
+    "mcp",
+    "sprite-sheet",
+    "atlas",
+    "phaser3",
+    "godot4",
+    "game-development"
+  ],
+  "config": {
+    "hosted_mcp_url": "https://spritedash.com/mcp"
+  },
+  "publishConfig": {
+    "access": "public",
+    "registry": "https://registry.npmjs.org/"
   }
 }

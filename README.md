@@ -1,6 +1,6 @@
 # SpriteDash MCP
 
-[简体中文](README.zh-CN.md)
+[简体中文](README.zh-CN.md) · [Local MCP setup guide](https://spritedash.com/godot-mcp)
 
 Validate a 2D sprite sheet, export it to Phaser 3 or Godot 4, and start a playable Phaser scene from your coding agent. SpriteDash provides a local CLI and a stdio Model Context Protocol server. The local tools need no SpriteDash account, API key, or hosted generation.
 
@@ -25,7 +25,16 @@ npx --yes --package . -- spritedash-atlas check fixtures/atlas/bad/atlas.json fi
 
 The fixture reports `BASELINE_CLIPPING`: frame 2 extends 8 px below the declared baseline, with a 2 px limit. The checker exits with `0` for a valid input, `1` for a validation failure, or `2` for usage or operational errors. Add `--json` when reading results from a script.
 
-Once the package is available on npm, export or check with `npx --yes --package spritedash-mcp -- spritedash-atlas …`. The same package provides the server command `npx -y spritedash-mcp`. Until release, use the checkout commands above.
+### Install a published npm version
+
+Until version 0.1.0 is available from npm, use the checkout commands above. Once it is listed, pin the version in scripts and client settings.
+
+```sh
+npm exec --yes --package=spritedash-mcp@0.1.0 -- spritedash-atlas check ./atlas.json ./sheet.png
+npm exec --yes --package=spritedash-mcp@0.1.0 -- spritedash-mcp
+```
+
+The server command opens a stdio session for an MCP client. The first npm install requires registry access. The local atlas checks, engine exports and Phaser scaffold work offline after installation.
 
 ## Connect your coding agent
 
@@ -53,7 +62,7 @@ claude mcp add --transport stdio spritedash -- node /absolute/path/to/spritedash
 codex mcp add spritedash -- node /absolute/path/to/spritedash-mcp/bin/spritedash-mcp.mjs
 ```
 
-Open a new agent session and inspect its MCP tools. Claude Code has `/mcp` and Codex has `codex mcp list`. When the package is public, the launcher can be replaced with `npx -y spritedash-mcp` in the same stdio configuration. [Claude Code MCP](https://code.claude.com/docs/en/mcp) · [Codex MCP](https://learn.chatgpt.com/docs/extend/mcp)
+Open a new agent session and inspect its MCP tools. Claude Code has `/mcp` and Codex has `codex mcp list`. When the package is public, configure command `npm` with arguments `["exec", "--yes", "--package=spritedash-mcp@0.1.0", "--", "spritedash-mcp"]` in the same stdio configuration. [Claude Code MCP](https://code.claude.com/docs/en/mcp) · [Codex MCP](https://learn.chatgpt.com/docs/extend/mcp)
 
 ### DeepSeek and Godot
 
@@ -99,7 +108,7 @@ Open [127.0.0.1:4173](http://127.0.0.1:4173). The build copies the installed Pha
 
 ## Agent skills
 
-The repository includes instructions for the 2D asset pipeline and for reviewing game audio. The skills guide your existing CLI or MCP workflow under your agent's current permissions. The Skills CLI requires Node.js 22.20 or newer. Choose a skill from your checkout or use the public repository as the source after release. [Skills CLI](https://github.com/vercel-labs/skills/blob/main/docs/commands.md#skills-add)
+The repository includes instructions for the 2D asset pipeline and for reviewing game audio. The skills guide your existing CLI or MCP workflow under your agent's current permissions. The Skills CLI requires Node.js 22.20 or newer. The commands below use the skills bundled with this checkout. [Skills CLI](https://github.com/vercel-labs/skills/blob/main/docs/commands.md#skills-add)
 
 ```sh
 npx skills add /absolute/path/to/spritedash-mcp --skill spritedash-2d-pipeline
@@ -116,21 +125,15 @@ npx skills add /absolute/path/to/spritedash-mcp --skill game-sfx-craft
 | To incorporate output into combat or animation code | Your Phaser 3 or Godot 4 project and the engine-specific files |
 | To automate work inside the Godot editor | A separate editor-integration tool |
 
-## Local tools and SpriteDash Cloud
+## Local and hosted availability
 
-| Capability | Free, open-source local package | SpriteDash Cloud |
-| --- | --- | --- |
-| Atlas checks, engine exports, playable sample, Agent Skills | Runs locally without a SpriteDash account or API key | The same file formats work with the hosted workflow |
-| AI sprite and VFX generation, hosted media processing, private project storage | Use your own PNG, Atlas JSON and audio | Closed-source service, available only when provisioned for your account |
-| MCP connection | Three local tools over stdio | A scoped key and an enabled endpoint are needed to discover and call available hosted tools |
+The documented public workflow uses local stdio. Leave `SPRITEDASH_API_KEY` unset for the three local tools. The package records `https://spritedash.com/mcp` as the reserved hosted protocol address. Public hosted MCP, AI generation and checkout are currently closed. Use the [local MCP guide](https://spritedash.com/godot-mcp) for setup.
 
-## Hosted SpriteDash
+For a PNG without an Atlas v1 JSON file, the [browser Sprite Sheet Animator](https://spritedash.com/sprite-sheet-animator#local-tool) can slice and preview it locally, inspect baseline drift and download engine ZIPs.
 
-The offline atlas checker, Phaser 3 and Godot 4 exports, both Agent Skills, and the playable Arena Survivor sample are 100% free and run locally. After installation you can use them offline without a SpriteDash account or API key.
+## Smithery compatibility metadata
 
-Hosted MCP access is rolling out during [SpriteDash Early Access](https://spritedash.com/templates). Leave `SPRITEDASH_API_KEY` unset until you have access to an enabled, compatible hosted endpoint. When that access is available, use a scoped key and set `SPRITEDASH_MCP_URL` only if you need a custom endpoint. The public preview offers free demos. Hosted AI generation and checkout are currently unavailable there.
-
-On a provisioned endpoint, request a completed private export with `get_task_status({taskIds: ["TASK_ID"], downloadTo: "./exports"})`. The key needs the export scope. The bridge uses `downloadTo` only on your machine, resolves it inside the MCP working directory, and saves to a new file. The receipt includes its path, byte count, and SHA-256.
+[`smithery.yaml`](smithery.yaml) describes the local stdio command in the legacy format. Run it from a checkout after `npm ci`. Smithery ended its managed connections, CLI and accounts on October 31, 2026, and now maintains a non-proxied directory. [Smithery service notice](https://www.smithery.ai/future)
 
 ## Contributing and license
 

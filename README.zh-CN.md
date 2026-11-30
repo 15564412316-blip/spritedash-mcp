@@ -1,6 +1,6 @@
 # SpriteDash MCP
 
-[English](README.md)
+[English](README.md) · [本地 MCP 接入指南](https://spritedash.com/godot-mcp)
 
 在本地检查 2D 精灵图集、导出 Phaser 3 或 Godot 4 格式，或者用编码助手创建可试玩的 Phaser 场景。SpriteDash 提供命令行和使用 stdio 传输的 MCP 服务。本地工具无需 SpriteDash 账号、API Key 或在线生成服务。
 
@@ -25,7 +25,16 @@ npx --yes --package . -- spritedash-atlas check fixtures/atlas/bad/atlas.json fi
 
 该反例返回 `BASELINE_CLIPPING`，指出 frame 2 超出声明基线 8 px，允许上限为 2 px。检查通过返回 `0`，校验失败返回 `1`，用法或运行错误返回 `2`。脚本可加 `--json` 读取结构化结果。
 
-npm 包发布后，检查和导出可用 `npx --yes --package spritedash-mcp -- spritedash-atlas …`，MCP 服务可用 `npx -y spritedash-mcp`。发布前使用本地仓库命令。
+### 安装已发布的 npm 版本
+
+npm 公布 0.1.0 之前，使用上面的本地仓库命令。包可用后，可在脚本和客户端中固定版本。
+
+```sh
+npm exec --yes --package=spritedash-mcp@0.1.0 -- spritedash-atlas check ./atlas.json ./sheet.png
+npm exec --yes --package=spritedash-mcp@0.1.0 -- spritedash-mcp
+```
+
+第二条命令为 MCP 客户端开启 stdio 会话。首次安装需要访问 npm。安装后的图集检查、引擎导出和 Phaser 样例脚手架可离线执行。
 
 ## 接入编码助手
 
@@ -53,7 +62,7 @@ claude mcp add --transport stdio spritedash -- node /absolute/path/to/spritedash
 codex mcp add spritedash -- node /absolute/path/to/spritedash-mcp/bin/spritedash-mcp.mjs
 ```
 
-新开一个会话并检查工具列表。Claude Code 使用 `/mcp`，Codex 使用 `codex mcp list`。包发布后可以保留 stdio 配置，把启动命令换成 `npx -y spritedash-mcp`。[Claude Code MCP 文档](https://code.claude.com/docs/en/mcp) · [Codex MCP 文档](https://learn.chatgpt.com/docs/extend/mcp)
+新开一个会话并检查工具列表。Claude Code 使用 `/mcp`，Codex 使用 `codex mcp list`。包发布后保留 stdio 配置，将命令设为 `npm`，参数设为 `["exec", "--yes", "--package=spritedash-mcp@0.1.0", "--", "spritedash-mcp"]`。[Claude Code MCP 文档](https://code.claude.com/docs/en/mcp) · [Codex MCP 文档](https://learn.chatgpt.com/docs/extend/mcp)
 
 ### DeepSeek 与 Godot
 
@@ -99,7 +108,7 @@ python3 -m http.server 4173 --bind 127.0.0.1 --directory examples/arena-survivor
 
 ## 编码助手技能
 
-仓库提供 2D 素材工作流和游戏音效验收说明。技能与 CLI、MCP 配合使用，沿用编码助手原有权限。Skills CLI 需要 Node.js 22.20 或更高版本。本地可选择性安装，仓库公开后也可从公开地址安装。[Skills CLI 文档](https://github.com/vercel-labs/skills/blob/main/docs/commands.md#skills-add)
+仓库提供 2D 素材工作流和游戏音效验收说明。技能与 CLI、MCP 配合使用，沿用编码助手原有权限。Skills CLI 需要 Node.js 22.20 或更高版本。下面的命令使用随仓库附带的技能。[Skills CLI 文档](https://github.com/vercel-labs/skills/blob/main/docs/commands.md#skills-add)
 
 ```sh
 npx skills add /absolute/path/to/spritedash-mcp --skill spritedash-2d-pipeline
@@ -116,21 +125,15 @@ npx skills add /absolute/path/to/spritedash-mcp --skill game-sfx-craft
 | 把素材接入战斗和动画逻辑 | 将导出文件带入 Phaser 3 或 Godot 4 项目 |
 | 自动操作 Godot 编辑器 | 使用单独的编辑器集成工具 |
 
-## 本地工具与云端对比
+## 本地与托管服务状态
 
-| 能力 | 免费开源本地包 | SpriteDash Cloud |
-| --- | --- | --- |
-| Atlas 体检、引擎导出、可玩示例与技能 | 可离线运行，无需注册或 Key | 可使用相同产物格式 |
-| AI 精灵与特效生成、托管媒体处理、私有项目存储 | 导入自己的 PNG、Atlas JSON 和音效 | 闭源云端能力，按账户实际开放状态使用 |
-| MCP | stdio 接入 3 项本地工具 | 使用已开通端点和相应权限的 Key 发现、调用可用工具 |
+当前对外可用的流程使用本地 stdio。使用三项本地工具时将 `SPRITEDASH_API_KEY` 留空。npm 元数据保留 `https://spritedash.com/mcp` 作为预留托管协议地址。公开托管 MCP、AI 生成及结账暂未开放。安装步骤见[本地 MCP 指南](https://spritedash.com/godot-mcp)。
 
-## SpriteDash 在线服务
+只有 PNG 时，可以在[浏览器精灵图工具](https://spritedash.com/sprite-sheet-animator#local-tool)本地切图、预览动画、检查基线漂移和下载引擎 ZIP。
 
-离线 Atlas CLI 校验器、Phaser 3 和 Godot 4 导出、两项 Agent Skills，以及可玩的 Arena Survivor 白盒示例均可 100% 免费在本地运行。安装后即可离线使用，无需 SpriteDash 账号或 API Key。
+## Smithery 旧版兼容配置
 
-托管 MCP 正在 [SpriteDash 抢先体验](https://spritedash.com/templates)阶段逐步开放。账户尚未开通兼容的托管端点时，无需配置 `SPRITEDASH_API_KEY`。获得访问权限后使用相应权限范围内的 Key，仅在需要自定义端点时设置 `SPRITEDASH_MCP_URL`。公开预览提供免费试玩，托管 AI 生成和收款暂未开放。
-
-在已开通的端点，可调用 `get_task_status({taskIds: ["TASK_ID"], downloadTo: "./exports"})` 保存已完成的私有导出。密钥须有导出权限。`downloadTo` 仅在本地使用，目录限定在 MCP 进程的工作目录内。下载会创建新文件，并返回路径、字节数和 SHA-256。
+[`smithery.yaml`](smithery.yaml) 用旧版格式描述本地 stdio 命令。在仓库安装依赖后可按其中的命令启动。Smithery 已于 2026 年 10 月 31 日停止托管连接、CLI 和账号服务，保留公开的非代理目录。 [服务公告](https://www.smithery.ai/future)
 
 ## 贡献与许可证
 

@@ -1,0 +1,11 @@
+# Legacy Smithery stdio metadata. Install dependencies and launch from the repository root.
+# Managed connections ended on 2026-10-31. https://www.smithery.ai/future
+startCommand:
+  type: stdio
+  configSchema:
+    type: object
+    properties: {}
+    additionalProperties: false
+  commandFunction: |-
+    () => ({ command: 'node', args: ['bin/spritedash-mcp.mjs'], env: {} })
+  exampleConfig: {}
