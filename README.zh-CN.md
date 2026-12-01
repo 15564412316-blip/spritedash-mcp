@@ -27,7 +27,7 @@ npx --yes --package . -- spritedash-atlas check fixtures/atlas/bad/atlas.json fi
 
 ### 安装已发布的 npm 版本
 
-npm 公布 0.1.0 之前，使用上面的本地仓库命令。包可用后，可在脚本和客户端中固定版本。
+使用 Node.js 22 或更高版本。脚本和客户端配置建议固定已发布的版本。[npm 软件包](https://www.npmjs.com/package/spritedash-mcp/v/0.1.0)
 
 ```sh
 npm exec --yes --package=spritedash-mcp@0.1.0 -- spritedash-atlas check ./atlas.json ./sheet.png
@@ -62,7 +62,7 @@ claude mcp add --transport stdio spritedash -- node /absolute/path/to/spritedash
 codex mcp add spritedash -- node /absolute/path/to/spritedash-mcp/bin/spritedash-mcp.mjs
 ```
 
-新开一个会话并检查工具列表。Claude Code 使用 `/mcp`，Codex 使用 `codex mcp list`。包发布后保留 stdio 配置，将命令设为 `npm`，参数设为 `["exec", "--yes", "--package=spritedash-mcp@0.1.0", "--", "spritedash-mcp"]`。[Claude Code MCP 文档](https://code.claude.com/docs/en/mcp) · [Codex MCP 文档](https://learn.chatgpt.com/docs/extend/mcp)
+新开一个会话并检查工具列表。Claude Code 使用 `/mcp`，Codex 使用 `codex mcp list`。通过 npm 安装时保留 stdio 配置，将命令设为 `npm`，参数设为 `["exec", "--yes", "--package=spritedash-mcp@0.1.0", "--", "spritedash-mcp"]`。[Claude Code MCP 文档](https://code.claude.com/docs/en/mcp) · [Codex MCP 文档](https://learn.chatgpt.com/docs/extend/mcp)
 
 ### DeepSeek 与 Godot
 
@@ -127,7 +127,11 @@ npx skills add /absolute/path/to/spritedash-mcp --skill game-sfx-craft
 
 ## 本地与托管服务状态
 
-当前对外可用的流程使用本地 stdio。使用三项本地工具时将 `SPRITEDASH_API_KEY` 留空。npm 元数据保留 `https://spritedash.com/mcp` 作为预留托管协议地址。公开托管 MCP、AI 生成及结账暂未开放。安装步骤见[本地 MCP 指南](https://spritedash.com/godot-mcp)。
+三个本地 stdio 工具无需 SpriteDash 账号或 `SPRITEDASH_API_KEY`。[本地配置指南](https://spritedash.com/godot-mcp?lang=zh)。
+
+登录 Web 工作台后可生成图像、动作和特效，以及音效。可在[账单页购买一次性积分包](https://spritedash.com/pricing?lang=zh#studio-availability)。托管 HTTP MCP 暂未公开，服务状态以官网实时说明为准。
+
+引擎使用参考[可试玩攻击示例与 Godot/Phaser 下载](https://spritedash.com/ai-sprite-sheet-generator?lang=zh#combat-move-pack)。
 
 只有 PNG 时，可以在[浏览器精灵图工具](https://spritedash.com/sprite-sheet-animator#local-tool)本地切图、预览动画、检查基线漂移和下载引擎 ZIP。
 

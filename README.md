@@ -27,7 +27,7 @@ The fixture reports `BASELINE_CLIPPING`: frame 2 extends 8 px below the declared
 
 ### Install a published npm version
 
-Until version 0.1.0 is available from npm, use the checkout commands above. Once it is listed, pin the version in scripts and client settings.
+Use Node.js 22 or newer. Pin the published version in scripts and client settings. [npm package](https://www.npmjs.com/package/spritedash-mcp/v/0.1.0)
 
 ```sh
 npm exec --yes --package=spritedash-mcp@0.1.0 -- spritedash-atlas check ./atlas.json ./sheet.png
@@ -62,7 +62,7 @@ claude mcp add --transport stdio spritedash -- node /absolute/path/to/spritedash
 codex mcp add spritedash -- node /absolute/path/to/spritedash-mcp/bin/spritedash-mcp.mjs
 ```
 
-Open a new agent session and inspect its MCP tools. Claude Code has `/mcp` and Codex has `codex mcp list`. When the package is public, configure command `npm` with arguments `["exec", "--yes", "--package=spritedash-mcp@0.1.0", "--", "spritedash-mcp"]` in the same stdio configuration. [Claude Code MCP](https://code.claude.com/docs/en/mcp) · [Codex MCP](https://learn.chatgpt.com/docs/extend/mcp)
+Open a new agent session and inspect its MCP tools. Claude Code has `/mcp` and Codex has `codex mcp list`. For the npm install, configure command `npm` with arguments `["exec", "--yes", "--package=spritedash-mcp@0.1.0", "--", "spritedash-mcp"]` in the same stdio configuration. [Claude Code MCP](https://code.claude.com/docs/en/mcp) · [Codex MCP](https://learn.chatgpt.com/docs/extend/mcp)
 
 ### DeepSeek and Godot
 
@@ -127,7 +127,11 @@ npx skills add /absolute/path/to/spritedash-mcp --skill game-sfx-craft
 
 ## Local and hosted availability
 
-The documented public workflow uses local stdio. Leave `SPRITEDASH_API_KEY` unset for the three local tools. The package records `https://spritedash.com/mcp` as the reserved hosted protocol address. Public hosted MCP, AI generation and checkout are currently closed. Use the [local MCP guide](https://spritedash.com/godot-mcp) for setup.
+The three local stdio tools work without a SpriteDash account or `SPRITEDASH_API_KEY`. [Local setup guide](https://spritedash.com/godot-mcp).
+
+Signed-in SpriteDash Web Studio offers cloud image, animation/VFX, and sound-effect generation. One-time credit packs are available through [Studio billing and pricing](https://spritedash.com/pricing#studio-availability). Hosted HTTP MCP is not publicly available. Check the live availability on the website.
+
+For the engine workflow, see [the playable attack and Godot/Phaser downloads](https://spritedash.com/ai-sprite-sheet-generator#combat-move-pack).
 
 For a PNG without an Atlas v1 JSON file, the [browser Sprite Sheet Animator](https://spritedash.com/sprite-sheet-animator#local-tool) can slice and preview it locally, inspect baseline drift and download engine ZIPs.
 
